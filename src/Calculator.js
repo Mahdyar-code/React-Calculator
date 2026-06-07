@@ -34,13 +34,14 @@ export function Calculator() {
     }
 
     if (input === "=") {
-      if (Number.isInteger(Number(result))) setPoin(false);
+      if (Number.isInteger(Number(result)))
+         setPoin(false);
       if (result.includes("×")) {
-        const expression = result.replaceAll("×", "*");
+        result = result.replaceAll("×", "*");
       }
 
       try {
-        setResult(Number(evaluate(result).toFixed(3)));
+        setResult((evaluate(result).toFixed(1)));
       } catch {
         setResult("");
       }
